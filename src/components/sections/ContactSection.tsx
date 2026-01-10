@@ -56,33 +56,36 @@ export const ContactSection = () => {
 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    try {
-      await emailjs.sendForm(
-        'service_x659aaj',
-        'template_d6ay0bs', 
-        e.currentTarget,
-        'aVFw8IRUpmqhXXSeF'
-      );
-      
-      toast({
-        title: "Message envoyé !",
-        description: "Je vous répondrai dans les plus brefs délais.",
-      });
-      
-      (e.target as HTMLFormElement).reset();
-    } catch (error) {
-      toast({
-        title: "Erreur",
-        description: "Une erreur s'est produite. Veuillez réessayer.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  e.preventDefault(); // empêche le rechargement
+  setIsSubmitting(true);
+
+  const form = e.currentTarget; // référence claire au formulaire
+
+  try {
+    await emailjs.sendForm(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      form,
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    );
+
+    toast({
+      title: "Message envoyé !",
+      description: "Je vous répondrai dans les plus brefs délais.",
+    });
+
+    form.reset(); // ✅ vide les champs sans toucher à la page
+  } catch (error) {
+    toast({
+      title: "Erreur",
+      description: "Une erreur s'est produite. Veuillez réessayer.",
+      variant: "destructive",
+    });
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   return (
     <section id="contact" className="py-24 bg-muted/30" ref={ref}>
