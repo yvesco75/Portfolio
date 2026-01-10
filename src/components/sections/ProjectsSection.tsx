@@ -1,69 +1,123 @@
+// src/components/sections/ProjectsSection.tsx - VERSION MISE À JOUR
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { ExternalLink, Github, Smartphone, Database, Users } from "lucide-react";
+import { ExternalLink, Github, Smartphone, Database, Users, CreditCard, Brain, BookOpen, Calculator } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface Project {
   title: string;
+  titleEn: string;
   description: string;
+  descriptionEn: string;
   tags: string[];
   icon: React.ElementType;
   color: string;
   year: string;
   type: string;
+  typeEn: string;
+  githubUrl: string;
+  demoUrl?: string;
 }
 
 const projects: Project[] = [
   {
-    title: "Application Marché",
-    description: "Application mobile pour la gestion et le commerce local. Intégration Firebase, authentification utilisateur et géolocalisation.",
-    tags: ["Flutter", "Firebase", "REST API", "UX/UI"],
-    icon: Smartphone,
+    title: "DCLIC-Pay",
+    titleEn: "DCLIC-Pay",
+    description: "Application mobile de paiement et transfert d'argent. Solution complète de gestion des transactions financières.",
+    descriptionEn: "Mobile payment and money transfer application. Complete financial transaction management solution.",
+    tags: ["Flutter", "Firebase", "API REST", "UX/UI"],
+    icon: CreditCard,
     color: "hsl(var(--flutter))",
     year: "2024",
-    type: "Mobile App",
+    type: "Application Mobile",
+    typeEn: "Mobile App",
+    githubUrl: "https://github.com/yvesco75/DCLIC-Pay",
   },
   {
-    title: "App Santé",
-    description: "Solution mobile pour le suivi de santé et rendez-vous médicaux. Système de notifications et tableau de bord patient.",
-    tags: ["Flutter", "FlutterFlow", "Firebase", "Cloud"],
-    icon: Users,
+    title: "Assistant Médical IA",
+    titleEn: "Medical AI Assistant",
+    description: "Application de santé intelligente avec IA pour le diagnostic et le suivi médical. Intégration d'algorithmes d'apprentissage automatique.",
+    descriptionEn: "Intelligent health app with AI for diagnosis and medical monitoring. Integration of machine learning algorithms.",
+    tags: ["Flutter", "IA", "Machine Learning", "Firebase"],
+    icon: Brain,
     color: "hsl(var(--secondary))",
     year: "2024",
-    type: "Mobile App",
+    type: "Application Santé",
+    typeEn: "Health App",
+    githubUrl: "https://github.com/yvesco75/Assitant-medical-IA",
   },
   {
-    title: "Analyse de Données",
-    description: "Projet de data science réalisé dans le cadre de la certification WorldQuant University. Analyse et visualisation de données.",
-    tags: ["Python", "SQL", "Data Analysis", "Visualisation"],
+    title: "Gestion Trésorerie",
+    titleEn: "Treasury Management",
+    description: "Système de gestion de trésorerie pour entreprises. Suivi des flux financiers et génération de rapports détaillés.",
+    descriptionEn: "Treasury management system for businesses. Financial flow tracking and detailed report generation.",
+    tags: ["Flutter", "Dart", "Finance", "Dashboard"],
+    icon: Calculator,
+    color: "hsl(var(--accent))",
+    year: "2024",
+    type: "Gestion Financière",
+    typeEn: "Financial Management",
+    githubUrl: "https://github.com/yvesco75/tresorerie--gestion",
+  },
+  {
+    title: "Simulateur Financier",
+    titleEn: "Financial Simulator",
+    description: "Outil de simulation financière pour planification budgétaire et projections. Calculs avancés et visualisations interactives.",
+    descriptionEn: "Financial simulation tool for budget planning and projections. Advanced calculations and interactive visualizations.",
+    tags: ["Flutter", "Dart", "Calculs", "Visualisation"],
     icon: Database,
     color: "hsl(var(--python))",
     year: "2024",
-    type: "Data Science",
+    type: "Outil Financier",
+    typeEn: "Financial Tool",
+    githubUrl: "https://github.com/yvesco75/simulateur-financier",
+  },
+  {
+    title: "Système Bibliothèque",
+    titleEn: "Library System",
+    description: "Application complète de gestion de bibliothèque avec frontend React et backend robuste. Gestion des emprunts et catalogues.",
+    descriptionEn: "Complete library management application with React frontend and robust backend. Loan and catalog management.",
+    tags: ["React", "Node.js", "MongoDB", "API REST"],
+    icon: BookOpen,
+    color: "hsl(var(--primary))",
+    year: "2024",
+    type: "Application Web",
+    typeEn: "Web App",
+    githubUrl: "https://github.com/yvesco75/biblio-frontend",
   },
 ];
 
 const experiences = [
   {
     role: "Développeur Mobile Flutter & FlutterFlow",
+    roleEn: "Flutter & FlutterFlow Mobile Developer",
     company: "Freelance",
     period: "2024 - Présent",
+    periodEn: "2024 - Present",
     description: "Conception et développement d'applications mobiles. Publication sur Play Store et App Store.",
+    descriptionEn: "Mobile app design and development. Publishing on Play Store and App Store.",
     color: "hsl(var(--primary))",
   },
   {
     role: "Conseiller Relation Client à Distance",
+    roleEn: "Remote Customer Relations Advisor",
     company: "Média Contact Bénin - MTN",
     period: "2022 - 2025",
+    periodEn: "2022 - 2025",
     description: "Gestion multicanal (vocal, WhatsApp, SMS, web). Résolution des réclamations et veille technologique.",
+    descriptionEn: "Multichannel management (voice, WhatsApp, SMS, web). Complaint resolution and technology watch.",
     color: "hsl(var(--secondary))",
   },
   {
     role: "Rédacteur Web & Photographe",
+    roleEn: "Web Writer & Photographer",
     company: "Global Sports Management",
     period: "2021 - 2023",
+    periodEn: "2021 - 2023",
     description: "Rédaction d'articles sportifs et couverture photo des matchs de football.",
+    descriptionEn: "Sports article writing and photo coverage of football matches.",
     color: "hsl(var(--accent))",
   },
 ];
@@ -71,6 +125,7 @@ const experiences = [
 export const ProjectsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t, language } = useLanguage();
 
   return (
     <section id="projects" className="py-24" ref={ref}>
@@ -82,13 +137,13 @@ export const ProjectsSection = () => {
           className="text-center mb-16"
         >
           <span className="inline-block px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-4">
-            Portfolio
+            {t("projects.badge")}
           </span>
           <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">
-            Projets & Expériences
+            {t("projects.title")}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Découvrez mes réalisations et mon parcours professionnel
+            {t("projects.subtitle")}
           </p>
         </motion.div>
 
@@ -129,17 +184,17 @@ export const ProjectsSection = () => {
                   className="absolute top-4 left-4 px-3 py-1 text-xs font-medium rounded-full text-white"
                   style={{ backgroundColor: project.color }}
                 >
-                  {project.type}
+                  {language === "fr" ? project.type : project.typeEn}
                 </span>
               </div>
 
               {/* Project Content */}
               <div className="p-6">
                 <h3 className="text-xl font-heading font-semibold mb-2">
-                  {project.title}
+                  {language === "fr" ? project.title : project.titleEn}
                 </h3>
                 <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-                  {project.description}
+                  {language === "fr" ? project.description : project.descriptionEn}
                 </p>
                 
                 {/* Tags */}
@@ -156,14 +211,25 @@ export const ProjectsSection = () => {
 
                 {/* Actions */}
                 <div className="flex gap-2">
-                  <Button variant="outline" size="sm" className="flex-1 gap-2">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex-1 gap-2"
+                    onClick={() => window.open(project.githubUrl, "_blank")}
+                  >
                     <Github className="w-4 h-4" />
-                    Code
+                    {t("projects.code")}
                   </Button>
-                  <Button size="sm" className="flex-1 gap-2">
-                    <ExternalLink className="w-4 h-4" />
-                    Demo
-                  </Button>
+                  {project.demoUrl && (
+                    <Button 
+                      size="sm" 
+                      className="flex-1 gap-2"
+                      onClick={() => window.open(project.demoUrl, "_blank")}
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      {t("projects.demo")}
+                    </Button>
+                  )}
                 </div>
               </div>
             </motion.div>
@@ -177,7 +243,7 @@ export const ProjectsSection = () => {
           transition={{ duration: 0.6, delay: 0.4 }}
         >
           <h3 className="text-2xl font-heading font-semibold text-center mb-12">
-            Expérience professionnelle
+            {t("projects.experience")}
           </h3>
           
           <div className="max-w-3xl mx-auto">
@@ -203,8 +269,12 @@ export const ProjectsSection = () => {
 
                 <div className="glass rounded-xl p-6">
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                    <h4 className="font-heading font-semibold">{exp.role}</h4>
-                    <span className="text-sm text-muted-foreground">{exp.period}</span>
+                    <h4 className="font-heading font-semibold">
+                      {language === "fr" ? exp.role : exp.roleEn}
+                    </h4>
+                    <span className="text-sm text-muted-foreground">
+                      {language === "fr" ? exp.period : exp.periodEn}
+                    </span>
                   </div>
                   <p
                     className="text-sm font-medium mb-2"
@@ -212,7 +282,9 @@ export const ProjectsSection = () => {
                   >
                     {exp.company}
                   </p>
-                  <p className="text-sm text-muted-foreground">{exp.description}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {language === "fr" ? exp.description : exp.descriptionEn}
+                  </p>
                 </div>
               </motion.div>
             ))}

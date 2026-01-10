@@ -1,19 +1,24 @@
+// src/components/Navbar.tsx - VERSION MISE À JOUR
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const navLinks = [
-  { name: "Accueil", href: "#hero" },
-  { name: "À propos", href: "#about" },
-  { name: "Compétences", href: "#skills" },
-  { name: "Projets", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+  { name: "nav.home", href: "#hero" },
+  { name: "nav.about", href: "#about" },
+  { name: "nav.skills", href: "#skills" },
+  { name: "nav.projects", href: "#projects" },
+  { name: "nav.contact", href: "#contact" },
 ];
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,6 +34,15 @@ export const Navbar = () => {
       element.scrollIntoView({ behavior: "smooth" });
     }
     setIsOpen(false);
+  };
+
+  const handleDownloadCV = () => {
+    const link = document.createElement("a");
+    link.href = "/CV_Yves_Godonou.pdf";
+    link.download = "CV_Yves_Godonou.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
@@ -55,7 +69,7 @@ export const Navbar = () => {
           </motion.a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <motion.button
                 key={link.name}
@@ -63,22 +77,31 @@ export const Navbar = () => {
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                 whileHover={{ y: -2 }}
               >
-                {link.name}
+                {t(link.name)}
               </motion.button>
             ))}
-            <Button size="sm" className="gap-2">
-              <Download className="w-4 h-4" />
-              CV
-            </Button>
+            
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <LanguageToggle />
+              <Button size="sm" className="gap-2" onClick={handleDownloadCV}>
+                <Download className="w-4 h-4" />
+                {t("nav.cv")}
+              </Button>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-foreground"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <LanguageToggle />
+            <button
+              className="text-foreground"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
@@ -96,12 +119,12 @@ export const Navbar = () => {
                   onClick={() => scrollToSection(link.href)}
                   className="text-left text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  {link.name}
+                  {t(link.name)}
                 </button>
               ))}
-              <Button size="sm" className="gap-2 w-fit">
+              <Button size="sm" className="gap-2 w-fit" onClick={handleDownloadCV}>
                 <Download className="w-4 h-4" />
-                Télécharger CV
+                {t("nav.cv")}
               </Button>
             </div>
           </motion.div>

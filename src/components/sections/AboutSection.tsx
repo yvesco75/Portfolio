@@ -6,8 +6,8 @@ import { Calendar, MapPin, Phone, Mail, Globe, Heart, Briefcase } from "lucide-r
 const personalInfo = [
   { icon: Calendar, label: "Né le", value: "19 Mai 1999" },
   { icon: MapPin, label: "Localisation", value: "Abomey-Calavi, Bénin" },
-  { icon: Phone, label: "Téléphone", value: "+229 62 05 79 21" },
-  { icon: Mail, label: "Email", value: "yvesgodonou4@gmail.com" },
+  { icon: Phone, label: "Téléphone", value: "+229 01 62 05 79 21" },
+  { icon: Mail, label: "Email", value: "Yvesgodonou4@gmail.com" },
 ];
 
 const languages = [
@@ -17,7 +17,7 @@ const languages = [
   { name: "Goun", level: "Maternelle" },
 ];
 
-const interests = ["Football", "Musique & Danse", "Lecture & Poésie", "Voyages"];
+const interests = ["Football", "Musique", "Lecture & Poésie", "Voyages"];
 
 const softSkills = ["Polyvalent", "Rigoureux", "Orienté solution", "Sens du service"];
 

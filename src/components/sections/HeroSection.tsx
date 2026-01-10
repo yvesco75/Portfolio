@@ -116,13 +116,22 @@ export const HeroSection = () => {
               >
                 Me contacter
               </Button>
-              <Button
-                size="lg"
-                variant="outline"
+              <Button 
+                size="lg" 
+                variant="outline" 
                 className="gap-2"
+                onClick={() => {
+                  const link = document.createElement("a");
+                  link.href = "/CV_Yves_Godonou.pdf";
+                  link.download = "CV_Yves_Godonou.pdf";
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                }}
               >
                 Télécharger CV
               </Button>
+
             </motion.div>
 
             <motion.div
@@ -132,7 +141,7 @@ export const HeroSection = () => {
               className="flex items-center justify-center lg:justify-start gap-4 mt-8"
             >
               <motion.a
-                href="https://github.com/repos"
+                href="https://github.com/yvesco75"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-card border border-border hover:border-primary hover:text-primary transition-colors"
@@ -142,7 +151,7 @@ export const HeroSection = () => {
                 <Github className="w-5 h-5" />
               </motion.a>
               <motion.a
-                href="https://linkedin.com"
+                href="https://linkedin.com/in/yves-godonou-b69513205"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-card border border-border hover:border-secondary hover:text-secondary transition-colors"
@@ -178,7 +187,7 @@ export const HeroSection = () => {
               <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-card shadow-2xl">
                 <img
                   src={profilePhoto}
-                  alt="Yves Godonou"
+                  alt="Finagnon Yves Godonou"
                   className="w-full h-full object-cover"
                 />
               </div>

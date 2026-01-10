@@ -6,20 +6,22 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import emailjs from '@emailjs/browser';
+
 
 const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "yvesgodonou4@gmail.com",
-    href: "mailto:yvesgodonou4@gmail.com",
+    value: "Yvesgodonou4@gmail.com",
+    href: "mailto:Yvesgodonou4@gmail.com",
     color: "hsl(var(--primary))",
   },
   {
     icon: Phone,
     label: "Téléphone",
-    value: "+229 62 05 79 21",
-    href: "tel:+22962057921",
+    value: "+229 01 62 05 79 21",
+    href: "tel:+2290162057921",
     color: "hsl(var(--secondary))",
   },
   {
@@ -35,13 +37,13 @@ const socialLinks = [
   {
     icon: Github,
     label: "GitHub",
-    href: "https://github.com/repos",
+    href: "https://github.com/yvesco75",
     color: "hsl(var(--foreground))",
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://linkedin.com/in/yves-godonou-b69513205",
     color: "hsl(199 89% 48%)",
   },
 ];
@@ -52,20 +54,34 @@ export const ContactSection = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    toast({
-      title: "Message envoyé !",
-      description: "Je vous répondrai dans les plus brefs délais.",
-    });
-    
-    setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+    try {
+      await emailjs.sendForm(
+        'service_x659aaj',
+        'template_d6ay0bs', 
+        e.currentTarget,
+        'aVFw8IRUpmqhXXSeF'
+      );
+      
+      toast({
+        title: "Message envoyé !",
+        description: "Je vous répondrai dans les plus brefs délais.",
+      });
+      
+      (e.target as HTMLFormElement).reset();
+    } catch (error) {
+      toast({
+        title: "Erreur",
+        description: "Une erreur s'est produite. Veuillez réessayer.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
