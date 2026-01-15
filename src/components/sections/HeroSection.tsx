@@ -1,9 +1,30 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, MapPin, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/components/LanguageProvider";
+import { useState, useEffect } from "react";
 import profilePhoto from "@/assets/profile-photo.jpg";
 
 export const HeroSection = () => {
+  const { t } = useLanguage();
+  const [displayedText, setDisplayedText] = useState("");
+  const fullName = t("hero.name");
+  
+  useEffect(() => {
+    setDisplayedText("");
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index <= fullName.length) {
+        setDisplayedText(fullName.slice(0, index));
+        index++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 80);
+    
+    return () => clearInterval(interval);
+  }, [fullName]);
+
   const scrollToAbout = () => {
     const element = document.querySelector("#about");
     if (element) {
@@ -58,7 +79,7 @@ export const HeroSection = () => {
               transition={{ delay: 0.2 }}
               className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"
             >
-              👋 Bienvenue sur mon portfolio
+              {t("hero.welcome")}
             </motion.span>
 
             <motion.h1
@@ -67,8 +88,15 @@ export const HeroSection = () => {
               transition={{ delay: 0.3 }}
               className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold mb-6"
             >
-              Je suis{" "}
-              <span className="text-gradient">Yves Godonou</span>
+              {t("hero.iam")}{" "}
+              <span className="text-gradient inline-block min-h-[1.2em]">
+                {displayedText}
+                <motion.span
+                  animate={{ opacity: [1, 0] }}
+                  transition={{ duration: 0.8, repeat: Infinity }}
+                  className="inline-block w-1 h-[0.9em] bg-primary ml-1 align-middle"
+                />
+              </span>
             </motion.h1>
 
             <motion.p
@@ -77,7 +105,7 @@ export const HeroSection = () => {
               transition={{ delay: 0.4 }}
               className="text-xl md:text-2xl text-muted-foreground mb-4"
             >
-              Développeur Mobile <span className="text-flutter font-semibold">Flutter</span>
+              {t("hero.title")} <span className="text-flutter font-semibold">Flutter</span>
             </motion.p>
 
             <motion.p
@@ -86,8 +114,7 @@ export const HeroSection = () => {
               transition={{ delay: 0.5 }}
               className="text-muted-foreground max-w-xl mb-8"
             >
-              Passionné par la création d'applications mobiles innovantes et performantes.
-              Je combine compétences techniques et sens du service pour des solutions sur mesure.
+              {t("hero.description")}
             </motion.p>
 
             <motion.div
@@ -97,7 +124,7 @@ export const HeroSection = () => {
               className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground mb-8"
             >
               <MapPin className="w-4 h-4 text-accent" />
-              <span>Abomey-Calavi, Bénin</span>
+              <span>{t("hero.location")}</span>
             </motion.div>
 
             <motion.div
@@ -114,7 +141,7 @@ export const HeroSection = () => {
                   element?.scrollIntoView({ behavior: "smooth" });
                 }}
               >
-                Me contacter
+                {t("hero.contact")}
               </Button>
               <Button 
                 size="lg" 
@@ -129,9 +156,8 @@ export const HeroSection = () => {
                   document.body.removeChild(link);
                 }}
               >
-                Télécharger CV
+                {t("hero.download")}
               </Button>
-
             </motion.div>
 
             <motion.div

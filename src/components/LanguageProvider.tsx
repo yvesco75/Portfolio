@@ -22,6 +22,7 @@ const translations = {
     // Hero Section
     "hero.welcome": "👋 Bienvenue sur mon portfolio",
     "hero.iam": "Je suis",
+    "hero.name": "Finagnon Yves GODONOU",
     "hero.title": "Développeur Mobile",
     "hero.description": "Passionné par la création d'applications mobiles innovantes et performantes. Je combine compétences techniques et sens du service pour des solutions sur mesure.",
     "hero.location": "Abomey-Calavi, Bénin",
@@ -36,9 +37,13 @@ const translations = {
     "about.bio1": "Développeur Mobile Flutter avec une formation en économie et une certification en analyse de données. Mon expérience combine le développement d'applications mobiles innovantes et la relation client multicanal.",
     "about.bio2": "Polyvalent, rigoureux et orienté solution, je combine compétences techniques et sens du service pour créer des applications performantes. Actuellement en freelance, je développe des applications pour divers secteurs : marché, santé, et plus encore.",
     "about.born": "Né le",
+    "about.born.value": "19 Mai 1999",
     "about.location": "Localisation",
+    "about.location.value": "Abomey-Calavi, Bénin",
     "about.phone": "Téléphone",
+    "about.phone.value": "+229 01 62 05 79 21",
     "about.email": "Email",
+    "about.email.value": "Yvesgodonou4@gmail.com",
     "about.languages": "Langues",
     "about.interests": "Intérêts",
     "about.qualities": "Qualités",
@@ -120,6 +125,7 @@ const translations = {
     // Hero Section
     "hero.welcome": "👋 Welcome to my portfolio",
     "hero.iam": "I am",
+    "hero.name": "Finagnon Yves GODONOU",
     "hero.title": "Mobile Developer",
     "hero.description": "Passionate about creating innovative and high-performance mobile applications. I combine technical skills and service mindset for custom solutions.",
     "hero.location": "Abomey-Calavi, Benin",
@@ -134,9 +140,13 @@ const translations = {
     "about.bio1": "Flutter Mobile Developer with economics training and data analysis certification. My experience combines innovative mobile app development and multichannel customer relations.",
     "about.bio2": "Versatile, rigorous and solution-oriented, I combine technical skills and service mindset to create high-performance applications. Currently freelancing, I develop applications for various sectors: marketplace, healthcare, and more.",
     "about.born": "Born on",
+    "about.born.value": "May 19, 1999",
     "about.location": "Location",
+    "about.location.value": "Abomey-Calavi, Benin",
     "about.phone": "Phone",
+    "about.phone.value": "+229 01 62 05 79 21",
     "about.email": "Email",
+    "about.email.value": "Yvesgodonou4@gmail.com",
     "about.languages": "Languages",
     "about.interests": "Interests",
     "about.qualities": "Qualities",
@@ -215,7 +225,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const saved = localStorage.getItem("language");
     if (saved === "fr" || saved === "en") return saved;
     
-    // Auto-detect browser language
     const browserLang = navigator.language.toLowerCase();
     return browserLang.startsWith("fr") ? "fr" : "en";
   });

@@ -1,8 +1,8 @@
-// src/components/sections/ProjectsSection.tsx - VERSION MISE À JOUR
+// src/components/sections/ProjectsSection.tsx
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { ExternalLink, Github, Smartphone, Database, Users, CreditCard, Brain, BookOpen, Calculator } from "lucide-react";
+import { ExternalLink, Github, Smartphone, Database, Users, CreditCard, Brain, BookOpen, Calculator, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -47,6 +47,19 @@ const projects: Project[] = [
     type: "Application Santé",
     typeEn: "Health App",
     githubUrl: "https://github.com/yvesco75/Assitant-medical-IA",
+  },
+  {
+    title: "Prédiction du Diabète",
+    titleEn: "Diabetes Prediction",
+    description: "Modèle de Machine Learning pour prédire le diabète. Analyse de données médicales avec visualisations interactives et rapport détaillé.",
+    descriptionEn: "Machine Learning model to predict diabetes. Medical data analysis with interactive visualizations and detailed report.",
+    tags: ["Python", "Scikit-learn", "Pandas", "Data Viz"],
+    icon: BarChart3,
+    color: "hsl(var(--python))",
+    year: "2024",
+    type: "Analyse de Données",
+    typeEn: "Data Analysis",
+    githubUrl: "https://github.com/yvesco75/Diab-te_Pr-dictions",
   },
   {
     title: "Gestion Trésorerie",

@@ -12,7 +12,7 @@ export const Footer = () => {
             className="text-sm text-muted-foreground flex items-center gap-1"
           >
             Fait avec <Heart className="w-4 h-4 text-accent fill-accent" /> par{" "}
-            <span className="font-semibold text-foreground">Yves Godonou</span>
+            <span className="font-semibold text-foreground">Finagnon Yves GODONOU</span>
           </motion.p>
 
           <motion.div

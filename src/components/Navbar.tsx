@@ -1,4 +1,4 @@
-// src/components/Navbar.tsx - VERSION MISE À JOUR
+// src/components/Navbar.tsx
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
@@ -53,6 +53,8 @@ export const Navbar = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? "glass shadow-lg" : "bg-transparent"
       }`}
+      role="navigation"
+      aria-label="Navigation principale"
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
@@ -64,6 +66,7 @@ export const Navbar = () => {
               e.preventDefault();
               scrollToSection("#hero");
             }}
+            aria-label="Retour à l'accueil"
           >
             YG
           </motion.a>
@@ -76,6 +79,7 @@ export const Navbar = () => {
                 onClick={() => scrollToSection(link.href)}
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                 whileHover={{ y: -2 }}
+                aria-label={`Naviguer vers ${t(link.name)}`}
               >
                 {t(link.name)}
               </motion.button>
@@ -84,8 +88,13 @@ export const Navbar = () => {
             <div className="flex items-center gap-2">
               <ThemeToggle />
               <LanguageToggle />
-              <Button size="sm" className="gap-2" onClick={handleDownloadCV}>
-                <Download className="w-4 h-4" />
+              <Button 
+                size="sm" 
+                className="gap-2" 
+                onClick={handleDownloadCV}
+                aria-label="Télécharger le CV au format PDF"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
                 {t("nav.cv")}
               </Button>
             </div>
@@ -96,10 +105,13 @@ export const Navbar = () => {
             <ThemeToggle />
             <LanguageToggle />
             <button
-              className="text-foreground"
+              className="text-foreground p-2 hover:bg-accent/10 rounded-lg transition-colors"
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -107,23 +119,34 @@ export const Navbar = () => {
         {/* Mobile Navigation */}
         {isOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden mt-4 pb-4"
+            role="menu"
+            aria-label="Menu mobile"
           >
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <button
                   key={link.name}
                   onClick={() => scrollToSection(link.href)}
-                  className="text-left text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-left text-muted-foreground hover:text-foreground transition-colors py-2 px-4 rounded-lg hover:bg-accent/10"
+                  role="menuitem"
+                  aria-label={`Naviguer vers ${t(link.name)}`}
                 >
                   {t(link.name)}
                 </button>
               ))}
-              <Button size="sm" className="gap-2 w-fit" onClick={handleDownloadCV}>
-                <Download className="w-4 h-4" />
+              <Button 
+                size="sm" 
+                className="gap-2 w-fit" 
+                onClick={handleDownloadCV}
+                role="menuitem"
+                aria-label="Télécharger le CV"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
                 {t("nav.cv")}
               </Button>
             </div>

@@ -2,28 +2,29 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Calendar, MapPin, Phone, Mail, Globe, Heart, Briefcase } from "lucide-react";
-
-const personalInfo = [
-  { icon: Calendar, label: "Né le", value: "19 Mai 1999" },
-  { icon: MapPin, label: "Localisation", value: "Abomey-Calavi, Bénin" },
-  { icon: Phone, label: "Téléphone", value: "+229 01 62 05 79 21" },
-  { icon: Mail, label: "Email", value: "Yvesgodonou4@gmail.com" },
-];
+import { useLanguage } from "@/components/LanguageProvider";
 
 const languages = [
-  { name: "Français", level: "Courant" },
-  { name: "Anglais", level: "Intermédiaire" },
-  { name: "Fon", level: "Maternelle" },
-  { name: "Goun", level: "Maternelle" },
+  { name: "lang.french", level: "lang.fluent" },
+  { name: "lang.english", level: "lang.intermediate" },
+  { name: "lang.fon", level: "lang.native" },
+  { name: "lang.goun", level: "lang.native" },
 ];
 
-const interests = ["Football", "Musique", "Lecture & Poésie", "Voyages"];
-
-const softSkills = ["Polyvalent", "Rigoureux", "Orienté solution", "Sens du service"];
+const interests = ["interest.football", "interest.music", "interest.reading", "interest.travel"];
+const softSkills = ["skill.versatile", "skill.rigorous", "skill.solution", "skill.service"];
 
 export const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
+
+  const personalInfo = [
+    { icon: Calendar, label: t("about.born"), value: t("about.born.value") },
+    { icon: MapPin, label: t("about.location"), value: t("about.location.value") },
+    { icon: Phone, label: t("about.phone"), value: t("about.phone.value") },
+    { icon: Mail, label: t("about.email"), value: t("about.email.value") },
+  ];
 
   return (
     <section id="about" className="py-24 relative" ref={ref}>
@@ -35,13 +36,13 @@ export const AboutSection = () => {
           className="text-center mb-16"
         >
           <span className="inline-block px-4 py-2 rounded-full bg-secondary/10 text-secondary text-sm font-medium mb-4">
-            À propos
+            {t("about.badge")}
           </span>
           <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">
-            Qui suis-je ?
+            {t("about.title")}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Développeur Mobile avec une formation en économie et une passion pour l'innovation
+            {t("about.subtitle")}
           </p>
         </motion.div>
 
@@ -57,19 +58,15 @@ export const AboutSection = () => {
               <div className="p-3 rounded-xl bg-primary/10">
                 <Briefcase className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="text-xl font-heading font-semibold">Mon Parcours</h3>
+              <h3 className="text-xl font-heading font-semibold">{t("about.journey")}</h3>
             </div>
             
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Développeur Mobile <span className="text-flutter font-medium">Flutter</span> avec une formation en économie 
-              et une certification en analyse de données. Mon expérience combine le développement d'applications 
-              mobiles innovantes et la relation client multicanal.
+              {t("about.bio1")}
             </p>
             
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Polyvalent, rigoureux et orienté solution, je combine compétences techniques et sens du service 
-              pour créer des applications performantes. Actuellement en freelance, je développe des applications 
-              pour divers secteurs : marché, santé, et plus encore.
+              {t("about.bio2")}
             </p>
 
             <div className="grid sm:grid-cols-2 gap-4">
@@ -104,7 +101,7 @@ export const AboutSection = () => {
                 <div className="p-2 rounded-lg bg-secondary/10">
                   <Globe className="w-5 h-5 text-secondary" />
                 </div>
-                <h3 className="font-heading font-semibold">Langues</h3>
+                <h3 className="font-heading font-semibold">{t("about.languages")}</h3>
               </div>
               <div className="space-y-3">
                 {languages.map((lang, index) => (
@@ -115,9 +112,9 @@ export const AboutSection = () => {
                     transition={{ delay: 0.5 + index * 0.1 }}
                     className="flex justify-between items-center"
                   >
-                    <span className="font-medium">{lang.name}</span>
+                    <span className="font-medium">{t(lang.name)}</span>
                     <span className="text-sm text-muted-foreground bg-muted px-2 py-1 rounded">
-                      {lang.level}
+                      {t(lang.level)}
                     </span>
                   </motion.div>
                 ))}
@@ -135,7 +132,7 @@ export const AboutSection = () => {
                 <div className="p-2 rounded-lg bg-accent/10">
                   <Heart className="w-5 h-5 text-accent" />
                 </div>
-                <h3 className="font-heading font-semibold">Intérêts</h3>
+                <h3 className="font-heading font-semibold">{t("about.interests")}</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {interests.map((interest, index) => (
@@ -146,7 +143,7 @@ export const AboutSection = () => {
                     transition={{ delay: 0.6 + index * 0.1 }}
                     className="px-3 py-1 text-sm rounded-full bg-accent/10 text-accent"
                   >
-                    {interest}
+                    {t(interest)}
                   </motion.span>
                 ))}
               </div>
@@ -159,7 +156,7 @@ export const AboutSection = () => {
               transition={{ duration: 0.6, delay: 0.5 }}
               className="glass rounded-2xl p-6"
             >
-              <h3 className="font-heading font-semibold mb-4">Qualités</h3>
+              <h3 className="font-heading font-semibold mb-4">{t("about.qualities")}</h3>
               <div className="flex flex-wrap gap-2">
                 {softSkills.map((skill, index) => (
                   <motion.span
@@ -169,7 +166,7 @@ export const AboutSection = () => {
                     transition={{ delay: 0.7 + index * 0.1 }}
                     className="px-3 py-1 text-sm rounded-full bg-primary/10 text-primary"
                   >
-                    {skill}
+                    {t(skill)}
                   </motion.span>
                 ))}
               </div>
