@@ -73,28 +73,19 @@ export const HeroSection = () => {
             transition={{ duration: 0.8 }}
             className="flex-1 text-center lg:text-left"
           >
-            <motion.span
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"
-            >
-              {t("hero.welcome")}
-            </motion.span>
-
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold mb-6"
+              transition={{ delay: 0.2 }}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 leading-tight"
             >
-              {t("hero.iam")}{" "}
+              <span className="block sm:inline">{t("hero.iam")}</span>{" "}
               <span className="text-gradient inline-block min-h-[1.2em]">
                 {displayedText}
                 <motion.span
                   animate={{ opacity: [1, 0] }}
                   transition={{ duration: 0.8, repeat: Infinity }}
-                  className="inline-block w-1 h-[0.9em] bg-primary ml-1 align-middle"
+                  className="inline-block w-1 h-[0.85em] bg-gradient-to-r from-primary to-secondary ml-1 align-middle"
                 />
               </span>
             </motion.h1>
@@ -102,17 +93,23 @@ export const HeroSection = () => {
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-xl md:text-2xl text-muted-foreground mb-4"
+              transition={{ delay: 0.3 }}
+              className="text-xl md:text-2xl text-muted-foreground mb-4 flex items-center justify-center lg:justify-start gap-2"
             >
+              <motion.span
+                animate={{ rotate: [0, 15, -15, 0] }}
+                transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+              >
+                💼
+              </motion.span>
               {t("hero.title")} <span className="text-flutter font-semibold">Flutter</span>
             </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-muted-foreground max-w-xl mb-8"
+              transition={{ delay: 0.4 }}
+              className="text-muted-foreground max-w-xl mb-8 text-base md:text-lg leading-relaxed"
             >
               {t("hero.description")}
             </motion.p>
@@ -120,79 +117,107 @@ export const HeroSection = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground mb-8"
+              transition={{ delay: 0.5 }}
+              className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground mb-8 group"
             >
-              <MapPin className="w-4 h-4 text-accent" />
-              <span>{t("hero.location")}</span>
+              <motion.div
+                animate={{ y: [0, -3, 0] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              >
+                <MapPin className="w-4 h-4 text-accent" />
+              </motion.div>
+              <span className="group-hover:text-foreground transition-colors">{t("hero.location")}</span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-4"
+            >
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button
+                  size="lg"
+                  className="bg-gradient-animated text-white border-0 shadow-lg hover:shadow-xl transition-shadow"
+                  onClick={() => {
+                    const element = document.querySelector("#contact");
+                    element?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  <motion.span
+                    animate={{ x: [0, 2, 0] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  >
+                    📧
+                  </motion.span>
+                  <span className="ml-2">{t("hero.contact")}</span>
+                </Button>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button 
+                  size="lg" 
+                  variant="outline" 
+                  className="gap-2 shadow-md hover:shadow-lg transition-shadow"
+                  onClick={() => {
+                    const link = document.createElement("a");
+                    link.href = "/CV_Yves_Godonou.pdf";
+                    link.download = "CV_Yves_Godonou.pdf";
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                  }}
+                >
+                  <Download className="w-4 h-4" />
+                  {t("hero.download")}
+                </Button>
+              </motion.div>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-4"
-            >
-              <Button
-                size="lg"
-                className="bg-gradient-animated text-white border-0"
-                onClick={() => {
-                  const element = document.querySelector("#contact");
-                  element?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                {t("hero.contact")}
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="gap-2"
-                onClick={() => {
-                  const link = document.createElement("a");
-                  link.href = "/CV_Yves_Godonou.pdf";
-                  link.download = "CV_Yves_Godonou.pdf";
-                  document.body.appendChild(link);
-                  link.click();
-                  document.body.removeChild(link);
-                }}
-              >
-                {t("hero.download")}
-              </Button>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
               className="flex items-center justify-center lg:justify-start gap-4 mt-8"
             >
               <motion.a
                 href="https://github.com/yvesco75"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-card border border-border hover:border-primary hover:text-primary transition-colors"
-                whileHover={{ scale: 1.1, y: -2 }}
+                className="p-3 rounded-full bg-card border border-border hover:border-primary hover:text-primary transition-all relative overflow-hidden group"
+                whileHover={{ scale: 1.15, y: -4 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Github className="w-5 h-5" />
+                <motion.div
+                  className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                  layoutId="social-bg"
+                />
+                <Github className="w-5 h-5 relative z-10" />
               </motion.a>
               <motion.a
                 href="https://linkedin.com/in/yves-godonou-b69513205"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-card border border-border hover:border-secondary hover:text-secondary transition-colors"
-                whileHover={{ scale: 1.1, y: -2 }}
+                className="p-3 rounded-full bg-card border border-border hover:border-secondary hover:text-secondary transition-all relative overflow-hidden group"
+                whileHover={{ scale: 1.15, y: -4 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Linkedin className="w-5 h-5" />
+                <motion.div
+                  className="absolute inset-0 bg-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                  layoutId="social-bg-2"
+                />
+                <Linkedin className="w-5 h-5 relative z-10" />
               </motion.a>
               <motion.a
                 href="mailto:yvesgodonou4@gmail.com"
-                className="p-3 rounded-full bg-card border border-border hover:border-accent hover:text-accent transition-colors"
-                whileHover={{ scale: 1.1, y: -2 }}
+                className="p-3 rounded-full bg-card border border-border hover:border-accent hover:text-accent transition-all relative overflow-hidden group"
+                whileHover={{ scale: 1.15, y: -4 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Mail className="w-5 h-5" />
+                <motion.div
+                  className="absolute inset-0 bg-accent/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                  layoutId="social-bg-3"
+                />
+                <Mail className="w-5 h-5 relative z-10" />
               </motion.a>
             </motion.div>
           </motion.div>
@@ -202,19 +227,29 @@ export const HeroSection = () => {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+            className="relative group"
           >
             <div className="relative">
               <motion.div
                 className="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent rounded-full blur-2xl opacity-40"
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 4, repeat: Infinity }}
+                animate={{ 
+                  scale: [1, 1.1, 1],
+                  rotate: [0, 90, 0]
+                }}
+                transition={{ duration: 8, repeat: Infinity }}
               />
-              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-card shadow-2xl">
-                <img
+              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-card shadow-2xl ring-4 ring-primary/20 group-hover:ring-primary/40 transition-all">
+                <motion.img
                   src={profilePhoto}
                   alt="Finagnon Yves Godonou"
                   className="w-full h-full object-cover"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
+                />
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+                  initial={{ y: "100%" }}
+                  whileHover={{ y: 0 }}
                 />
               </div>
               
@@ -223,9 +258,23 @@ export const HeroSection = () => {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 1, type: "spring" }}
-                className="absolute -bottom-4 -right-4 px-4 py-2 bg-flutter text-white rounded-full font-semibold text-sm shadow-lg"
+                whileHover={{ scale: 1.1, rotate: [0, -5, 5, 0] }}
+                className="absolute -bottom-4 -right-4 px-4 py-2 bg-flutter text-white rounded-full font-semibold text-sm shadow-xl cursor-pointer group/badge"
               >
-                Flutter Dev
+                <motion.div
+                  className="absolute inset-0 bg-white/20 rounded-full opacity-0 group-hover/badge:opacity-100 transition-opacity"
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
+                <span className="relative z-10 flex items-center gap-1">
+                  <motion.span
+                    animate={{ rotate: [0, 360] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                  >
+                    ⚡
+                  </motion.span>
+                  Flutter Dev
+                </span>
               </motion.div>
             </div>
           </motion.div>
