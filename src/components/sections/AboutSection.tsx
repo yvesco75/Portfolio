@@ -20,7 +20,6 @@ export const AboutSection = () => {
   const { t } = useLanguage();
 
   const personalInfo = [
-    { icon: Calendar, label: t("about.born"), value: t("about.born.value") },
     { icon: MapPin, label: t("about.location"), value: t("about.location.value") },
     { icon: Phone, label: t("about.phone"), value: t("about.phone.value") },
     { icon: Mail, label: t("about.email"), value: t("about.email.value") },

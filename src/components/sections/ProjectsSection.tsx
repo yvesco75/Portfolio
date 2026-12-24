@@ -23,6 +23,33 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "Applied Data Science Lab",
+    titleEn: "Applied Data Science Lab",
+    description: "Huit projets de bout en bout avec WorldQuant University, attestés par un badge Credly vérifiable.",
+    descriptionEn: "Eight end-to-end projects with WorldQuant University, certified by a verifiable Credly badge.",
+    tags: ["Python", "Data Science"],
+    icon: BarChart3,
+    color: "hsl(var(--python))",
+    year: "2024",
+    type: "Analyse de Données",
+    typeEn: "Data Analysis",
+    githubUrl: "",
+    demoUrl: "https://www.credly.com/badges/f1836e98-b63c-4146-a99f-4bb4e96672ca",
+  },
+  {
+    title: "AgroVoix Bénin",
+    titleEn: "AgroVoix Benin",
+    description: "En cours (cadrage) : service vocal en fon sur les prix des marchés agricoles.",
+    descriptionEn: "In progress (scoping): a voice service in Fon for agricultural market prices.",
+    tags: ["Économétrie", "Prévision", "Voix"],
+    icon: Database,
+    color: "hsl(var(--accent))",
+    year: "2026",
+    type: "Projet en cours",
+    typeEn: "In progress",
+    githubUrl: "",
+  },
+  {
     title: "DCLIC-Pay",
     titleEn: "DCLIC-Pay",
     description: "Application mobile de paiement et transfert d'argent. Solution complète de gestion des transactions financières.",
@@ -224,7 +251,7 @@ export const ProjectsSection = () => {
 
                 {/* Actions */}
                 <div className="flex gap-2">
-                  <Button 
+                  {project.githubUrl && <Button 
                     variant="outline" 
                     size="sm" 
                     className="flex-1 gap-2"
@@ -232,7 +259,7 @@ export const ProjectsSection = () => {
                   >
                     <Github className="w-4 h-4" />
                     {t("projects.code")}
-                  </Button>
+                  </Button>}
                   {project.demoUrl && (
                     <Button 
                       size="sm" 

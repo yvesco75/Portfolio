@@ -9,12 +9,11 @@ interface Skill {
 }
 
 const techSkills: Skill[] = [
+  { name: "Python (Pandas, Scikit-learn)", level: 75, color: "hsl(var(--python))" },
+  { name: "SQL & NoSQL", level: 80, color: "hsl(var(--secondary))" },
+  { name: "Git & GitHub", level: 80, color: "hsl(var(--foreground))" },
   { name: "Flutter & FlutterFlow", level: 90, color: "hsl(var(--flutter))" },
   { name: "Firebase & API REST", level: 85, color: "hsl(var(--firebase))" },
-  { name: "Git & GitHub", level: 80, color: "hsl(var(--foreground))" },
-  { name: "Python", level: 75, color: "hsl(var(--python))" },
-  { name: "SQL & NoSQL", level: 80, color: "hsl(var(--secondary))" },
-  { name: "UX/UI Design", level: 70, color: "hsl(var(--accent))" },
 ];
 
 const tools = [
@@ -58,25 +57,13 @@ const certifications = [
   },
 ];
 
-const SkillBar = ({ skill, index }: { skill: Skill; index: number }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
+const SkillBar = ({ skill }: { skill: Skill }) => {
   return (
-    <div ref={ref} className="space-y-2">
+    <div className="space-y-2">
       <div className="flex justify-between items-center">
         <span className="font-medium">{skill.name}</span>
-        <span className="text-sm text-muted-foreground">{skill.level}%</span>
       </div>
-      <div className="h-3 bg-muted rounded-full overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={isInView ? { width: `${skill.level}%` } : {}}
-          transition={{ duration: 1, delay: index * 0.1, ease: "easeOut" }}
-          className="h-full rounded-full"
-          style={{ backgroundColor: skill.color }}
-        />
-      </div>
+      <div className="h-1 rounded-full" style={{ backgroundColor: skill.color }} />
     </div>
   );
 };
@@ -118,7 +105,7 @@ export const SkillsSection = () => {
             </h3>
             <div className="space-y-6">
               {techSkills.map((skill, index) => (
-                <SkillBar key={skill.name} skill={skill} index={index} />
+                <SkillBar key={skill.name} skill={skill} />
               ))}
             </div>
           </motion.div>

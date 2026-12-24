@@ -102,7 +102,7 @@ export const HeroSection = () => {
               >
                 💼
               </motion.span>
-              {t("hero.title")} <span className="text-flutter font-semibold">Flutter</span>
+              {t("hero.title")}
             </motion.p>
 
             <motion.p
@@ -160,8 +160,8 @@ export const HeroSection = () => {
                   className="gap-2 shadow-md hover:shadow-lg transition-shadow"
                   onClick={() => {
                     const link = document.createElement("a");
-                    link.href = "/CV_Yves_Godonou.pdf";
-                    link.download = "CV_Yves_Godonou.pdf";
+                    link.href = "/CV_Yves_GODONOU.pdf";
+                    link.download = "CV_Yves_GODONOU.pdf";
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);
@@ -273,7 +273,7 @@ export const HeroSection = () => {
                   >
                     ⚡
                   </motion.span>
-                  Flutter Dev
+                  Data Analyst
                 </span>
               </motion.div>
             </div>
