@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/components/LanguageProvider";
 import emailjs from '@emailjs/browser';
 
 
@@ -15,21 +16,21 @@ const contactInfo = [
     label: "Email",
     value: "Yvesgodonou4@gmail.com",
     href: "mailto:Yvesgodonou4@gmail.com",
-    color: "hsl(var(--primary))",
+    color: "#3f9aa3",
   },
   {
     icon: Phone,
     label: "Téléphone",
     value: "+229 01 62 05 79 21",
     href: "tel:+2290162057921",
-    color: "hsl(var(--secondary))",
+    color: "#3f9aa3",
   },
   {
     icon: MapPin,
     label: "Localisation",
     value: "Abomey-Calavi, Bénin",
     href: null,
-    color: "hsl(var(--accent))",
+    color: "#3f9aa3",
   },
 ];
 
@@ -44,7 +45,7 @@ const socialLinks = [
     icon: Linkedin,
     label: "LinkedIn",
     href: "https://linkedin.com/in/yves-godonou-b69513205",
-    color: "hsl(199 89% 48%)",
+    color: "#3f9aa3",
   },
 ];
 
@@ -52,6 +53,8 @@ export const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { toast } = useToast();
+  const { language } = useLanguage();
+  const L = (fr: string, en: string) => (language === "fr" ? fr : en);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
 
@@ -70,15 +73,15 @@ export const ContactSection = () => {
     );
 
     toast({
-      title: "Message envoyé !",
-      description: "Je vous répondrai dans les plus brefs délais.",
+      title: L("Message envoyé !", "Message sent!"),
+      description: L("Je vous répondrai dans les plus brefs délais.", "I will reply as soon as possible."),
     });
 
     form.reset(); // ✅ vide les champs sans toucher à la page
   } catch (error) {
     toast({
-      title: "Erreur",
-      description: "Une erreur s'est produite. Veuillez réessayer.",
+      title: L("Erreur", "Error"),
+      description: L("Une erreur s'est produite. Veuillez réessayer.", "Something went wrong. Please try again."),
       variant: "destructive",
     });
   } finally {
@@ -96,14 +99,11 @@ export const ContactSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            Contact
-          </span>
           <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">
-            Travaillons ensemble
+            {L("Travaillons ensemble", "Let’s work together")}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Vous avez un projet en tête ? N'hésitez pas à me contacter !
+            {L("Vous avez un projet en tête ? N'hésitez pas à me contacter !", "Have a project in mind? Get in touch.")}
           </p>
         </motion.div>
 
@@ -116,19 +116,19 @@ export const ContactSection = () => {
             className="glass rounded-2xl p-8"
           >
             <h3 className="text-xl font-heading font-semibold mb-6">
-              Envoyez-moi un message
+              {L("Envoyez-moi un message", "Send me a message")}
             </h3>
             
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-medium">
-                    Nom complet
+                    {L("Nom complet", "Full name")}
                   </label>
                   <Input
                     id="name"
                     name="name"
-                    placeholder="Votre nom"
+                    placeholder={L("Votre nom","Your name")}
                     required
                     className="bg-background/50"
                   />
@@ -141,7 +141,7 @@ export const ContactSection = () => {
                     id="email"
                     name="email"
                     type="email"
-                    placeholder="votre@email.com"
+                    placeholder={L("votre@email.com","you@email.com")}
                     required
                     className="bg-background/50"
                   />
@@ -150,12 +150,12 @@ export const ContactSection = () => {
               
               <div className="space-y-2">
                 <label htmlFor="subject" className="text-sm font-medium">
-                  Sujet
+                  {L("Sujet", "Subject")}
                 </label>
                 <Input
                   id="subject"
                   name="subject"
-                  placeholder="Objet de votre message"
+                  placeholder={L("Objet de votre message","Message subject")}
                   required
                   className="bg-background/50"
                 />
@@ -168,7 +168,7 @@ export const ContactSection = () => {
                 <Textarea
                   id="message"
                   name="message"
-                  placeholder="Décrivez votre projet..."
+                  placeholder={L("Décrivez votre projet...","Describe your project...")}
                   rows={5}
                   required
                   className="bg-background/50 resize-none"
@@ -178,15 +178,15 @@ export const ContactSection = () => {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full gap-2 bg-gradient-animated border-0 text-white"
+                className="w-full gap-2 bg-[#0f5e66] hover:bg-[#0b474d] border-0 text-white"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
-                  "Envoi en cours..."
+                  L("Envoi en cours...", "Sending...")
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    Envoyer le message
+                    {L("Envoyer le message", "Send message")}
                   </>
                 )}
               </Button>
@@ -203,7 +203,7 @@ export const ContactSection = () => {
               className="glass rounded-2xl p-8"
             >
               <h3 className="text-xl font-heading font-semibold mb-6">
-                Contact direct
+                {L("Contact direct", "Direct contact")}
               </h3>
               
               <div className="space-y-4">
@@ -221,7 +221,7 @@ export const ContactSection = () => {
                       >
                         <div
                           className="p-3 rounded-lg"
-                          style={{ backgroundColor: `${info.color}20` }}
+                          style={{ backgroundColor: `#3f9aa320` }}
                         >
                           <info.icon
                             className="w-5 h-5"
@@ -229,8 +229,8 @@ export const ContactSection = () => {
                           />
                         </div>
                         <div className="flex-1">
-                          <p className="text-sm text-muted-foreground">{info.label}</p>
-                          <p className="font-medium group-hover:text-primary transition-colors">
+                          <p className="text-sm text-muted-foreground">{language === "en" ? ({ "Téléphone": "Phone", "Localisation": "Location" } as Record<string, string>)[info.label] ?? info.label : info.label}</p>
+                          <p className="font-medium group-hover:text-[#3f9aa3] transition-colors">
                             {info.value}
                           </p>
                         </div>
@@ -240,7 +240,7 @@ export const ContactSection = () => {
                       <div className="flex items-center gap-4 p-4 rounded-xl bg-muted/50">
                         <div
                           className="p-3 rounded-lg"
-                          style={{ backgroundColor: `${info.color}20` }}
+                          style={{ backgroundColor: `#3f9aa320` }}
                         >
                           <info.icon
                             className="w-5 h-5"
@@ -248,7 +248,7 @@ export const ContactSection = () => {
                           />
                         </div>
                         <div>
-                          <p className="text-sm text-muted-foreground">{info.label}</p>
+                          <p className="text-sm text-muted-foreground">{language === "en" ? ({ "Téléphone": "Phone", "Localisation": "Location" } as Record<string, string>)[info.label] ?? info.label : info.label}</p>
                           <p className="font-medium">{info.value}</p>
                         </div>
                       </div>
@@ -266,7 +266,7 @@ export const ContactSection = () => {
               className="glass rounded-2xl p-8"
             >
               <h3 className="text-xl font-heading font-semibold mb-6">
-                Réseaux sociaux
+                {L("Réseaux sociaux", "Social links")}
               </h3>
               
               <div className="flex gap-4">
@@ -298,10 +298,10 @@ export const ContactSection = () => {
             >
               <div className="flex items-center justify-center gap-2 mb-2">
                 <span className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-                <span className="font-medium text-green-600">Disponible</span>
+                <span className="font-medium text-green-600">{L("Disponible", "Available")}</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                Ouvert aux nouvelles opportunités freelance et CDI
+                {L("Ouvert aux nouvelles opportunités freelance et CDI", "Open to freelance and permanent roles")}
               </p>
             </motion.div>
           </div>
