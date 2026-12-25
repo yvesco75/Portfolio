@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -26,12 +26,44 @@ const bouton = "rounded-full border-2 border-white/40 px-3 py-1 hover:bg-white h
 const cadre = "mx-auto max-w-5xl px-5";
 const teintes = ["bg-[#d9482b] text-white", "bg-[#17654a] text-white", "bg-[#f5b82e] text-[#151a33]", "bg-[#1c2a6b] text-white"];
 
+const nom = "Finagnon Yves Godonou";
+const code = `# Version simplifiée, à titre d’illustration
+import pandas as pd
+prix = pd.read_csv("mais_benin.csv")
+saison = analyser(prix, fenetre=12)
+saison.idxmax()   # mai : +10.8 %
+saison.idxmin()   # novembre : -13.8 %`;
+
+function Tape({ texte, vitesse, delai = 0 }: { texte: string; vitesse: number; delai?: number }) {
+  const fixe = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const [n, setN] = useState(fixe ? texte.length : 0);
+  useEffect(() => {
+    if (fixe) return;
+    let id: number;
+    const depart = window.setTimeout(() => {
+      id = window.setInterval(() => setN((x) => Math.min(x + 1, texte.length)), vitesse);
+    }, delai);
+    return () => { clearTimeout(depart); clearInterval(id); };
+  }, [texte, vitesse, delai, fixe]);
+  return (
+    <span className="grid" aria-label={texte}>
+      <span className="invisible col-start-1 row-start-1" aria-hidden>{texte}▍</span>
+      <span className="col-start-1 row-start-1" aria-hidden>{texte.slice(0, n)}<span className="curseur text-[#f5b82e]">▍</span></span>
+    </span>
+  );
+}
+
 export default function Index() {
   const { language, setLanguage } = useLanguage();
   const { theme, setTheme } = useTheme();
   const [choix, setChoix] = useState(4);
   function L<T>(fr: T, en: T) { return language === "fr" ? fr : en; }
   const sombre = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  useEffect(() => {
+    const o = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("vu")), { threshold: 0.12 });
+    document.querySelectorAll(".rv").forEach((el) => o.observe(el));
+    return () => o.disconnect();
+  }, []);
   const parcours = [
     ["2026", L("Master en Économétrie et Statistique Appliquée", "Master’s in Applied Econometrics and Statistics"), L("FASEG-UAC, 1er semestre en cours", "FASEG-UAC, first semester in progress")],
     ["2024", L("Développeur mobile Flutter et FlutterFlow", "Flutter and FlutterFlow mobile developer"), L("Freelance, jusqu’à aujourd’hui. Formation DCLIC (2024 – 2025)", "Freelance, to date. DCLIC programme (2024 – 2025)")],
@@ -47,7 +79,16 @@ export default function Index() {
         .page{font-family:'Bricolage Grotesque',system-ui,sans-serif}
         @keyframes grain{from{opacity:0;transform:scale(0)}}
         .grain{animation:grain .35s cubic-bezier(.3,1.6,.5,1) backwards}
-        @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain{animation:none}}
+        .curseur{animation:clignote 1s steps(1) infinite}
+        @keyframes clignote{50%{opacity:0}}
+        .rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+        .rv.vu{opacity:1;transform:none}
+        .rv:not(.vu) .grain{animation-play-state:paused}
+        @keyframes flotte{50%{transform:translateY(-12px)}}
+        .flotte{animation:flotte 6s ease-in-out infinite}
+        @keyframes defile{to{transform:translateX(-50%)}}
+        .defile{animation:defile 25s linear infinite}
+        @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.curseur,.flotte,.defile{animation:none}.rv{opacity:1;transform:none;transition:none}}
       `}</style>
 
       <div className="bg-[#1c2a6b] text-white">
@@ -65,8 +106,9 @@ export default function Index() {
           </nav>
           <header className="grid md:grid-cols-[1fr_auto] gap-10 items-end pt-8">
             <div className="pb-14">
-              <h1 className="text-5xl md:text-7xl font-extrabold leading-[0.95] tracking-tight mb-6">Finagnon Yves Godonou</h1>
+              <h1 className="text-5xl md:text-7xl font-extrabold leading-[0.95] tracking-tight mb-6"><Tape texte={nom} vitesse={90} /></h1>
               <p className="text-xl md:text-2xl max-w-xl mb-8">{L("Data analyst et économiste. Je fais parler les prix des marchés béninois, et je construis des applications mobiles.", "Data analyst and economist. I make sense of Benin’s market prices, and I build mobile apps.")}</p>
+              <pre className="mb-8 max-w-xl overflow-x-auto rounded-2xl bg-[#0b1030] p-5 text-sm leading-relaxed text-[#cfe3ff] shadow-2xl" style={{ fontFamily: "ui-monospace, monospace" }}><Tape texte={code} vitesse={35} delai={2200} /></pre>
               <div className="flex flex-wrap gap-3 font-bold">
                 <a className="rounded-full bg-[#f5b82e] text-[#151a33] px-6 py-3 hover:bg-white transition-colors" href="/CV_Yves_GODONOU.pdf" download>{L("Télécharger mon CV", "Download my CV (French)")}</a>
                 <a className="rounded-full border-2 border-white px-6 py-3 hover:bg-white hover:text-[#1c2a6b] transition-colors" href="#contact">{L("M’écrire", "Get in touch")}</a>
@@ -77,8 +119,12 @@ export default function Index() {
         </div>
       </div>
 
+      <div className="overflow-hidden whitespace-nowrap bg-[#f5b82e] py-3 text-xl font-extrabold text-[#151a33]" aria-hidden>
+        <div className="defile inline-block">{"Python ● SQL ● Économétrie ● Statistique ● Excel ● Git ● Flutter ● Firebase ● ".repeat(6)}</div>
+      </div>
+
       <section id="agrovoix" className="bg-[#151a33] text-white py-16">
-        <div className={cadre}>
+        <div className={cadre + " rv"}>
           <h2 className={titre}>{L("Au Bénin, quand le maïs est-il cher ?", "In Benin, when is maize expensive?")}</h2>
           <p className="max-w-2xl mb-6 text-lg">{L("AgroVoix, analyse en cours : 50 marchés, 81 mois (février 2020 à octobre 2026). Touchez un mois.", "AgroVoix, ongoing analysis: 50 markets, 81 months (February 2020 to October 2026). Tap a month.")}</p>
           <p className="text-3xl md:text-5xl font-extrabold text-[#f5b82e]" aria-live="polite">{moisNoms[language][choix]} {mais[choix] > 0 ? "+" : ""}{mais[choix].toLocaleString(language)} %</p>
@@ -105,11 +151,11 @@ export default function Index() {
         </div>
       </section>
 
-      <section id="projets" className={cadre + " py-16"}>
+      <section id="projets" className={cadre + " rv py-16"}>
         <h2 className={titre}>{L("Ce que j’ai construit", "What I’ve built")}</h2>
         <div className="grid md:grid-cols-5 gap-4">
           {projets.map(([fr, en, tfr, ten, depot], i) => (
-            <a key={depot} href={gh + depot} className={`${teintes[i]} ${i === 0 || i === 3 ? "md:col-span-3" : "md:col-span-2"} flex min-h-[13rem] flex-col justify-end p-7 rounded-3xl hover:rounded-tr-[5rem] transition-all`}>
+            <a key={depot} href={gh + depot} className={`${teintes[i]} ${i === 0 || i === 3 ? "md:col-span-3" : "md:col-span-2"} flex min-h-[13rem] flex-col justify-end p-7 rounded-3xl hover:rounded-tr-[5rem] hover:-translate-y-2 hover:shadow-2xl transition-all duration-300`}>
               <h3 className="text-2xl md:text-3xl font-extrabold mb-2">{L(fr, en)}</h3>
               <p>{L(tfr, ten)}</p>
             </a>
@@ -117,7 +163,7 @@ export default function Index() {
         </div>
       </section>
 
-      <section className={cadre + " pb-16"}>
+      <section className={cadre + " rv pb-16"}>
         <h2 className={titre}>{L("Mon parcours", "My path")}</h2>
         <ol className="mb-14">
           {parcours.map(([an, t, d]) => (
