@@ -20,9 +20,11 @@ const projets = [
   ["DCLIC-Pay", "DCLIC-Pay", "Application mobile Flutter de paiement et de transfert.", "Flutter mobile app for payments and transfers.", "DCLIC-Pay"],
 ];
 
-const lien = "underline underline-offset-4 text-[#0f5e66] dark:text-[#6fc3cc]";
-const titre = "text-2xl md:text-3xl font-bold mb-5";
-const bouton = "rounded-full border border-border px-3 py-1 hover:border-[#0f5e66] transition-colors";
+const lien = "underline underline-offset-4 decoration-2 decoration-[#f5b82e]";
+const titre = "text-4xl md:text-5xl font-extrabold tracking-tight mb-8";
+const bouton = "rounded-full border-2 border-white/40 px-3 py-1 hover:bg-white hover:text-[#1c2a6b] transition-colors";
+const cadre = "mx-auto max-w-5xl px-5";
+const teintes = ["bg-[#d9482b] text-white", "bg-[#17654a] text-white", "bg-[#f5b82e] text-[#151a33]", "bg-[#1c2a6b] text-white"];
 
 export default function Index() {
   const { language, setLanguage } = useLanguage();
@@ -30,97 +32,116 @@ export default function Index() {
   const [choix, setChoix] = useState(4);
   function L<T>(fr: T, en: T) { return language === "fr" ? fr : en; }
   const sombre = theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const parcours = [
+    ["2026", L("Master en Économétrie et Statistique Appliquée", "Master’s in Applied Econometrics and Statistics"), L("FASEG-UAC, 1er semestre en cours", "FASEG-UAC, first semester in progress")],
+    ["2024", L("Développeur mobile Flutter et FlutterFlow", "Flutter and FlutterFlow mobile developer"), L("Freelance, jusqu’à aujourd’hui. Formation DCLIC (2024 – 2025)", "Freelance, to date. DCLIC programme (2024 – 2025)")],
+    ["2022", L("Conseiller relation client à distance", "Remote customer service advisor"), L("Média Contact Bénin, campagne MTN, jusqu’en 2025", "Média Contact Bénin, MTN campaign, until 2025")],
+    ["2021", L("Rédacteur web et photographe", "Web writer and photographer"), L("Global Sports Management, jusqu’en 2023", "Global Sports Management, until 2023")],
+    ["2017", L("Licence Professionnelle en Économie", "Professional Bachelor’s in Economics"), "FASEG-UAC, 2017 – 2020"],
+  ];
   return (
-    <div className="min-h-screen bg-background text-foreground" style={{ fontFamily: "Georgia, serif" }}>
-      <main className="mx-auto max-w-3xl px-5">
-        <style>{`
-          html{scroll-behavior:smooth}
-          @keyframes pousse{from{transform:scaleY(0)}}
-          @keyframes entre{from{opacity:0;transform:translateY(14px)}}
-          .barre{animation:pousse .7s cubic-bezier(.2,.7,.3,1) backwards}
-          .entre{animation:entre .7s ease-out backwards}
-          @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barre,.entre{animation:none}}
-        `}</style>
-        <nav className="flex flex-wrap items-center gap-5 py-6">
-          <a href="#agrovoix">{L("Étude de cas","Case study")}</a>
-          <a href="#projets">{L("Projets","Projects")}</a>
-          <a href="#contact">Contact</a>
-          <a className={lien} href="/CV_Yves_GODONOU.pdf" download>{L("Télécharger mon CV","Download my CV (French)")}</a>
-          <span className="ml-auto flex gap-2">
-            <button className={bouton} onClick={() => setLanguage(language === "fr" ? "en" : "fr")} aria-label={L("Passer en anglais","Switch to French")}>{L("EN","FR")}</button>
-            <button className={bouton} onClick={() => setTheme(sombre ? "light" : "dark")} aria-label={sombre ? L("Mode clair","Light mode") : L("Mode sombre","Dark mode")}>
-              {sombre ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-          </span>
-        </nav>
+    <div className="page min-h-screen overflow-x-clip bg-[#fbfbf7] text-[#151a33] dark:bg-[#0e1226] dark:text-[#eef0fa]">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap');
+        html{scroll-behavior:smooth}
+        .page{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+        @keyframes grain{from{opacity:0;transform:scale(0)}}
+        .grain{animation:grain .35s cubic-bezier(.3,1.6,.5,1) backwards}
+        @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain{animation:none}}
+      `}</style>
 
-        <header className="entre flex flex-col-reverse md:flex-row md:items-center gap-8 py-12">
-          <div className="flex-1">
-            <h1 className="text-4xl md:text-6xl font-bold mb-5">Finagnon Yves Godonou</h1>
-            <p className="text-xl md:text-2xl mb-3">{L("Data analyst, en master d’Économétrie et Statistique Appliquée.","Data analyst, studying for a master’s in Applied Econometrics and Statistics.")}</p>
-            <p className="text-lg text-muted-foreground">{L("Économiste de formation, à Abomey-Calavi. J’étudie les prix des marchés béninois avec Python, et je développe aussi des applications mobiles.","Trained as an economist, based in Abomey-Calavi, Benin. I study Beninese market prices with Python, and I also build mobile apps.")}</p>
-          </div>
-          <img src={photo} alt={L("Portrait de Finagnon Yves Godonou","Portrait of Finagnon Yves Godonou")} className="w-40 h-40 md:w-52 md:h-52 rounded-full object-cover ring-4 ring-[#0f5e66] ring-offset-4 ring-offset-background" />
-        </header>
+      <div className="bg-[#1c2a6b] text-white">
+        <div className={cadre}>
+          <nav className="flex flex-wrap items-center gap-5 py-6">
+            <a href="#agrovoix">{L("Étude de cas", "Case study")}</a>
+            <a href="#projets">{L("Projets", "Projects")}</a>
+            <a href="#contact">Contact</a>
+            <span className="ml-auto flex gap-2">
+              <button className={bouton} onClick={() => setLanguage(language === "fr" ? "en" : "fr")} aria-label={L("Passer en anglais", "Switch to French")}>{L("EN", "FR")}</button>
+              <button className={bouton} onClick={() => setTheme(sombre ? "light" : "dark")} aria-label={sombre ? L("Mode clair", "Light mode") : L("Mode sombre", "Dark mode")}>
+                {sombre ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            </span>
+          </nav>
+          <header className="grid md:grid-cols-[1fr_auto] gap-10 items-end pt-8">
+            <div className="pb-14">
+              <h1 className="text-5xl md:text-7xl font-extrabold leading-[0.95] tracking-tight mb-6">Finagnon Yves Godonou</h1>
+              <p className="text-xl md:text-2xl max-w-xl mb-8">{L("Data analyst et économiste. Je fais parler les prix des marchés béninois, et je construis des applications mobiles.", "Data analyst and economist. I make sense of Benin’s market prices, and I build mobile apps.")}</p>
+              <div className="flex flex-wrap gap-3 font-bold">
+                <a className="rounded-full bg-[#f5b82e] text-[#151a33] px-6 py-3 hover:bg-white transition-colors" href="/CV_Yves_GODONOU.pdf" download>{L("Télécharger mon CV", "Download my CV (French)")}</a>
+                <a className="rounded-full border-2 border-white px-6 py-3 hover:bg-white hover:text-[#1c2a6b] transition-colors" href="#contact">{L("M’écrire", "Get in touch")}</a>
+              </div>
+            </div>
+            <img src={photo} alt={L("Portrait de Finagnon Yves Godonou", "Portrait of Finagnon Yves Godonou")} className="justify-self-center w-64 h-80 md:w-72 md:h-96 object-cover rounded-t-full border-[10px] border-b-0 border-[#f5b82e]" />
+          </header>
+        </div>
+      </div>
 
-        <section id="agrovoix" className="border-t border-border py-12">
-          <h2 className={titre}>{L("AgroVoix : quand le maïs est-il cher au Bénin ?","AgroVoix: when is maize expensive in Benin?")}</h2>
-          <p className="mb-4">{L("Analyse en cours sur 50 marchés et 81 mois (février 2020 à octobre 2026). Touchez une barre pour lire le mois.","Ongoing analysis of 50 markets over 81 months (February 2020 to October 2026). Tap a bar to read the month.")}</p>
-          <p className="text-2xl font-bold mb-4" aria-live="polite">{moisNoms[language][choix]}: {mais[choix] > 0 ? "+" : ""}{mais[choix].toLocaleString(language)} %</p>
-          <figure>
-            <div className="grid grid-cols-12 gap-1 h-56">
+      <section id="agrovoix" className="bg-[#151a33] text-white py-16">
+        <div className={cadre}>
+          <h2 className={titre}>{L("Au Bénin, quand le maïs est-il cher ?", "In Benin, when is maize expensive?")}</h2>
+          <p className="max-w-2xl mb-6 text-lg">{L("AgroVoix, analyse en cours : 50 marchés, 81 mois (février 2020 à octobre 2026). Touchez un mois.", "AgroVoix, ongoing analysis: 50 markets, 81 months (February 2020 to October 2026). Tap a month.")}</p>
+          <p className="text-3xl md:text-5xl font-extrabold text-[#f5b82e]" aria-live="polite">{moisNoms[language][choix]} {mais[choix] > 0 ? "+" : ""}{mais[choix].toLocaleString(language)} %</p>
+          <figure className="mt-6">
+            <div className="grid grid-cols-12 gap-1 md:gap-3">
               {mais.map((v, i) => (
-                <button key={i} className="relative h-full" onClick={() => setChoix(i)} onMouseEnter={() => setChoix(i)} onFocus={() => setChoix(i)} aria-label={`${moisNoms[language][i]} ${v} %`}>
-                  <span className={`barre absolute inset-x-0 transition-opacity ${v >= 0 ? "origin-bottom" : "origin-top"} ${i === choix ? "" : "opacity-50"} bg-[#0f5e66] dark:bg-[#6fc3cc]`}
-                    style={{ height: Math.abs(v) / 28 * 100 + "%", [v >= 0 ? "bottom" : "top"]: "50%", animationDelay: i * 60 + "ms" }} />
-                  <span className="absolute -bottom-6 inset-x-0 text-center text-sm">{moisNoms[language][i][0]}</span>
+                <button key={i} className={`rounded-full py-2 transition-colors ${i === choix ? "bg-white/15" : ""}`} onClick={() => setChoix(i)} onMouseEnter={() => setChoix(i)} onFocus={() => setChoix(i)} aria-label={`${moisNoms[language][i]} ${v} %`}>
+                  {[1, -1].map((sens) => (
+                    <span key={sens} className={`flex h-[168px] items-center gap-[2px] ${sens > 0 ? "flex-col-reverse border-b border-white/50 pb-1" : "flex-col pt-1"}`}>
+                      {Array.from({ length: v * sens > 0 ? Math.max(1, Math.round(Math.abs(v))) : 0 }, (_, k) => (
+                        <span key={k} className={`grain block w-full max-w-[26px] h-[9px] shrink-0 rounded-full ${sens > 0 ? "bg-[#f5b82e]" : "bg-[#8fa0e8]"}`} style={{ animationDelay: i * 50 + k * 30 + "ms" }} />
+                      ))}
+                    </span>
+                  ))}
+                  <span className="block">{moisNoms[language][i][0]}</span>
                 </button>
               ))}
             </div>
-            <figcaption className="mt-10 text-sm text-muted-foreground">
-              {L("Écart à la moyenne mobile sur 12 mois, prix médian national. Source : Banque mondiale,","Deviation from the 12-month moving average, national median price. Source: World Bank,")} <a className={lien} href="https://microdata.worldbank.org/catalog/8636">Real Time Food Prices, Bénin</a> (B. P. J. Andrée). {L("Une partie des prix est estimée par modèle.","Some prices are model estimates.")}
+            <figcaption className="mt-6 text-sm text-white/75 max-w-2xl">
+              {L("Un grain vaut environ 1 point d’écart à la moyenne mobile sur 12 mois (prix médian national). Source : Banque mondiale,", "One kernel is about 1 point of deviation from the 12-month moving average (national median price). Source: World Bank,")} <a className={lien} href="https://microdata.worldbank.org/catalog/8636">Real Time Food Prices, Bénin</a> (B. P. J. Andrée). {L("Une partie des prix est estimée par modèle.", "Some prices are model estimates.")}
             </figcaption>
           </figure>
-          <p className="mt-6">{L("Ensuite : prévision des prix et prototype de service vocal en fon.","Next: price forecasting and a voice service prototype in Fon.")} <a className={lien} href={gh + "agrovoix-benin"}>{L("Voir le code","View the code")}</a></p>
-        </section>
+          <p className="mt-6 text-lg">{L("Ensuite : prévision des prix et service vocal en fon.", "Next: price forecasting and a voice service in Fon.")} <a className={lien} href={gh + "agrovoix-benin"}>{L("Voir le code", "View the code")}</a></p>
+        </div>
+      </section>
 
-        <section id="projets" className="border-t border-border py-12">
-          <h2 className={titre}>{L("Autres projets","Other projects")}</h2>
-          {projets.map(([fr, en, tfr, ten, depot]) => (
-            <article key={depot} className="mb-3 border-l-2 border-border pl-4 py-2 transition-all hover:border-[#0f5e66] hover:translate-x-1">
-              <h3 className="font-bold text-lg"><a className={lien} href={gh + depot}>{L(fr, en)}</a></h3>
+      <section id="projets" className={cadre + " py-16"}>
+        <h2 className={titre}>{L("Ce que j’ai construit", "What I’ve built")}</h2>
+        <div className="grid md:grid-cols-5 gap-4">
+          {projets.map(([fr, en, tfr, ten, depot], i) => (
+            <a key={depot} href={gh + depot} className={`${teintes[i]} ${i === 0 || i === 3 ? "md:col-span-3" : "md:col-span-2"} flex min-h-[13rem] flex-col justify-end p-7 rounded-3xl hover:rounded-tr-[5rem] transition-all`}>
+              <h3 className="text-2xl md:text-3xl font-extrabold mb-2">{L(fr, en)}</h3>
               <p>{L(tfr, ten)}</p>
-            </article>
+            </a>
           ))}
-        </section>
+        </div>
+      </section>
 
-        <section className="border-t border-border py-12">
-          <h2 className={titre}>{L("Formation","Education")}</h2>
-          <ul className="mb-10 space-y-2">
-            <li>{L(<><b>Master en Économétrie et Statistique Appliquée</b>, FASEG-UAC (en cours, 1er semestre, 2026)</>, <><b>Master’s in Applied Econometrics and Statistics</b>, FASEG-UAC (in progress, first semester, 2026)</>)}</li>
-            <li>{L(<>Développeur Mobile Junior, programme DCLIC (2024 – 2025)</>, <>Junior Mobile Developer, DCLIC programme (2024 – 2025)</>)}</li>
-            <li>{L(<>Licence Professionnelle en Économie, FASEG-UAC (2017 – 2020)</>, <>Professional Bachelor’s in Economics, FASEG-UAC (2017 – 2020)</>)}</li>
-          </ul>
-          <h2 className={titre}>{L("Expérience","Experience")}</h2>
-          <ul className="mb-10 space-y-2">
-            <li>{L(<><b>Développeur mobile Flutter et FlutterFlow</b>, freelance (2024 – présent)</>, <><b>Flutter and FlutterFlow mobile developer</b>, freelance (2024 – present)</>)}</li>
-            <li>{L(<><b>Conseiller relation client à distance</b>, Média Contact Bénin, campagne MTN (2022 – 2025)</>, <><b>Remote customer service advisor</b>, Média Contact Bénin, MTN campaign (2022 – 2025)</>)}</li>
-            <li>{L(<><b>Rédacteur web et photographe</b>, Global Sports Management (2021 – 2023)</>, <><b>Web writer and photographer</b>, Global Sports Management (2021 – 2023)</>)}</li>
-          </ul>
-          <h2 className={titre}>{L("Certifications","Certifications")}</h2>
-          <ul className="mb-10 space-y-2">
-            <li><a className={lien} href="https://www.credly.com/badges/f1836e98-b63c-4146-a99f-4bb4e96672ca">Applied Data Science Lab, WorldQuant University</a> {L("(huit projets)","(eight projects)")}</li>
-            <li>{L(<>Analyse de données, FORCE-N</>, <>Data analysis, FORCE-N</>)}</li>
-            <li>{L(<>École d’été sur l’IA, Fondation Vallet, Bénin Excellence et PNUD (2026)</>, <>AI Summer School, Vallet Foundation, Bénin Excellence and UNDP (2026)</>)}</li>
-            <li>{L(<>Assistant suivi et évaluation, D’croch / ABED Academy</>, <>Monitoring and evaluation assistant, D’croch / ABED Academy</>)}</li>
-          </ul>
-          <h2 className={titre}>{L("Compétences et langues","Skills and languages")}</h2>
-          <ul className="mb-10 space-y-2">
-            <li>Python, SQL et NoSQL, Excel, Git, Flutter, Firebase</li>
-            <li>{L(<>Français courant, anglais intermédiaire, fon et goun (langues maternelles)</>, <>Fluent French, intermediate English, Fon and Goun (native)</>)}</li>
-          </ul>
-        </section>
-      </main>
+      <section className={cadre + " pb-16"}>
+        <h2 className={titre}>{L("Mon parcours", "My path")}</h2>
+        <ol className="mb-14">
+          {parcours.map(([an, t, d]) => (
+            <li key={an} className="grid grid-cols-[5rem_1fr] md:grid-cols-[9rem_1fr] gap-4 border-t-2 border-current/10 py-5">
+              <span className="text-2xl md:text-4xl font-extrabold text-[#d9482b]">{an}</span>
+              <div><h3 className="text-xl font-bold">{t}</h3><p>{d}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div className="grid md:grid-cols-2 gap-10 text-lg">
+          <div>
+            <h3 className="text-2xl font-extrabold mb-3">{L("Certifications", "Certifications")}</h3>
+            <p className="mb-2"><a className={lien} href="https://www.credly.com/badges/f1836e98-b63c-4146-a99f-4bb4e96672ca">Applied Data Science Lab, WorldQuant University</a> {L("(huit projets)", "(eight projects)")}</p>
+            <p className="mb-2">{L("Analyse de données, FORCE-N", "Data analysis, FORCE-N")}</p>
+            <p className="mb-2">{L("École d’été sur l’IA, Fondation Vallet, Bénin Excellence et PNUD (2026)", "AI Summer School, Vallet Foundation, Bénin Excellence and UNDP (2026)")}</p>
+            <p>{L("Assistant suivi et évaluation, D’croch / ABED Academy", "Monitoring and evaluation assistant, D’croch / ABED Academy")}</p>
+          </div>
+          <div>
+            <h3 className="text-2xl font-extrabold mb-3">{L("Outils et langues", "Tools and languages")}</h3>
+            <p className="mb-2">Python, SQL, NoSQL, Excel, Git, Flutter, Firebase</p>
+            <p>{L("Français courant, anglais intermédiaire, fon et goun (langues maternelles)", "Fluent French, intermediate English, Fon and Goun (native)")}</p>
+          </div>
+        </div>
+      </section>
       <ContactSection />
     </div>
   );

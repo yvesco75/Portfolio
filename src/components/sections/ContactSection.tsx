@@ -16,21 +16,21 @@ const contactInfo = [
     label: "Email",
     value: "Yvesgodonou4@gmail.com",
     href: "mailto:Yvesgodonou4@gmail.com",
-    color: "#3f9aa3",
+    color: "#d9482b",
   },
   {
     icon: Phone,
     label: "Téléphone",
     value: "+229 01 62 05 79 21",
     href: "tel:+2290162057921",
-    color: "#3f9aa3",
+    color: "#d9482b",
   },
   {
     icon: MapPin,
     label: "Localisation",
     value: "Abomey-Calavi, Bénin",
     href: null,
-    color: "#3f9aa3",
+    color: "#d9482b",
   },
 ];
 
@@ -45,7 +45,7 @@ const socialLinks = [
     icon: Linkedin,
     label: "LinkedIn",
     href: "https://linkedin.com/in/yves-godonou-b69513205",
-    color: "#3f9aa3",
+    color: "#d9482b",
   },
 ];
 
@@ -178,7 +178,7 @@ export const ContactSection = () => {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full gap-2 bg-[#0f5e66] hover:bg-[#0b474d] border-0 text-white"
+                className="w-full gap-2 bg-[#1c2a6b] hover:bg-[#111a47] border-0 text-white"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -221,7 +221,7 @@ export const ContactSection = () => {
                       >
                         <div
                           className="p-3 rounded-lg"
-                          style={{ backgroundColor: `#3f9aa320` }}
+                          style={{ backgroundColor: `#d9482b20` }}
                         >
                           <info.icon
                             className="w-5 h-5"
@@ -230,7 +230,7 @@ export const ContactSection = () => {
                         </div>
                         <div className="flex-1">
                           <p className="text-sm text-muted-foreground">{language === "en" ? ({ "Téléphone": "Phone", "Localisation": "Location" } as Record<string, string>)[info.label] ?? info.label : info.label}</p>
-                          <p className="font-medium group-hover:text-[#3f9aa3] transition-colors">
+                          <p className="font-medium group-hover:text-[#d9482b] transition-colors">
                             {info.value}
                           </p>
                         </div>
@@ -240,7 +240,7 @@ export const ContactSection = () => {
                       <div className="flex items-center gap-4 p-4 rounded-xl bg-muted/50">
                         <div
                           className="p-3 rounded-lg"
-                          style={{ backgroundColor: `#3f9aa320` }}
+                          style={{ backgroundColor: `#d9482b20` }}
                         >
                           <info.icon
                             className="w-5 h-5"
